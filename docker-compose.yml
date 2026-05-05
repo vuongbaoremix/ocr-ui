@@ -1,0 +1,10 @@
+services:
+  oneocr-web:
+    build: .
+    container_name: oneocr-web
+    ports:
+      - "3080:80"
+    environment:
+      - PARSER_URL=https://custom-parser.local
+      - MAX_UPLOAD_SIZE=100m
+    restart: unless-stopped
